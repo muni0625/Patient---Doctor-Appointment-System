@@ -1,0 +1,20 @@
+from dotenv import load_dotenv
+
+load_dotenv()
+
+from fastapi import FastAPI
+from app.database import engine, Base
+from app.models.patient import Patient
+from app.models.department import Department
+from app.models.doctor import Doctor
+from app.models.doctor_schedule import DoctorSchedule
+from app.models.appointment import Appointment
+from app.models.prescription import Prescription
+from app.api.router import api_router
+
+app = FastAPI(title = "Patients - Doctors Appointment System")
+
+Base.metadata.create_all(bind = engine)
+
+app.include_router(api_router, prefix = "/api")
+
