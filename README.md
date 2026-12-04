@@ -10,12 +10,12 @@ Use Python 3.10 or newer. From the repository root, create and activate a virtua
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-uvicorn app.main:app --reload
+DATABASE_URL=sqlite:///./appointments.db uvicorn app.main:app --reload
 ```
 
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`, then run `$env:DATABASE_URL = 'sqlite:///./appointments.db'` and `uvicorn app.main:app --reload`.
 
-Open [the app](http://127.0.0.1:8000/) or [the API documentation](http://127.0.0.1:8000/docs). The app creates a local SQLite database by default. To use an existing PostgreSQL database, copy `.env.example` to `.env` and set `DATABASE_URL` to your PostgreSQL URL.
+Open [the app](http://127.0.0.1:8000/) or [the API documentation](http://127.0.0.1:8000/docs). The SQLite command explicitly overrides any database URL in `.env` and creates a local test database. To use PostgreSQL, set `DATABASE_URL` in your environment to your database URL before starting Uvicorn.
 
 Add a department, a doctor, and a patient before booking your first appointment. Doctor schedules require a doctor, and prescriptions require an appointment. The backend uses numeric record IDs. The forms suggest the next ID when creating a record and let you change it before saving.
 
