@@ -13,7 +13,7 @@ class DoctorRequestBody(BaseModel):
     @classmethod
     def validate_name(cls, value):
         value = value.strip()
-        if len(value) > 3:
+        if len(value) < 3:
             raise ValueError("Name must contain at least 3 characters")
         return value
     
@@ -23,7 +23,7 @@ class DoctorRequestBody(BaseModel):
         value = value.strip()
         if not value.isdigit():
             raise ValueError("Phone Number must contain only digits")
-        if 10 < len(value) or len(value) > 15:
+        if not 10 <= len(value) <= 15:
             raise ValueError("Phone Number must contain 10 to 15 digits")
         return value
     
@@ -32,7 +32,7 @@ class DoctorRequestBody(BaseModel):
     def validate_specilization(cls, value):
         value = value.strip()
         if len(value) < 3:
-            raise ValueError("Specilization must contain at least 3 digits")
+            raise ValueError("Specialization must contain at least 3 characters")
         return value
     
     @field_validator("experience_years")

@@ -11,9 +11,9 @@ class DoctScheduleRequestBody(BaseModel):
     @field_validator("day_of_week")
     @classmethod
     def validate_day(cls, value):
-        allowed_days = ["Monday", "Tuesday", "Wednesday", "Thrusday", "Friday", "Saturday", "Sunday"]
+        allowed_days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
         if value not in allowed_days:
-            raise ValueError("Day must be Monday, Tuesday, Wednesday, Thrusday, Friday, Saturday or Sunday")
+            raise ValueError("Day must be Monday, Tuesday, Wednesday, Thursday, Friday, Saturday or Sunday")
         return value
     
     @model_validator(mode = "after")
@@ -33,7 +33,7 @@ class DoctScheduleUpdate(BaseModel):
     def validate_day(cls, value):
         if value is None:
             return value
-        allowed_days = ["Monday", "Tuesday", "Wednesday", "Thrusday", "Friday", "Saturday", "Sunday"]
+        allowed_days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
         if value not in allowed_days:
             raise ValueError("Invalid day of week")
         return value

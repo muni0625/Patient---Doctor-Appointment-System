@@ -11,11 +11,12 @@ class AppointmentsRequestBody(BaseModel):
     status: Literal["scheduled", "completed", "cancelled", "no show"] = "scheduled"
     reason: str | None = None
 
+class AppointmentCreate(AppointmentsRequestBody):
     @field_validator("appointment_date")
     @classmethod
     def validate_appointment_date(cls, value):
         if value < date.today():
-            raise ValueError("Appointment date connot be in the past")
+            raise ValueError("Appointment date cannot be in the past")
         return value
     
 class AppointmentsResponse(BaseModel):
