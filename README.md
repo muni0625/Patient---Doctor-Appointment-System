@@ -20,3 +20,5 @@ Open [the app](http://127.0.0.1:8000/) or [the API documentation](http://127.0.0
 Add a department, a doctor, and a patient before booking your first appointment. Doctor schedules require a doctor, and prescriptions require an appointment. The backend uses numeric record IDs. The forms suggest the next ID when creating a record and let you change it before saving.
 
 The API currently has no authentication. Run locally or in a private environment with test records.
+
+Link for local environment :- https://e0c9841581008191a1e17865279ba3e4--3000--preview.chatgpt.site/#appointments
