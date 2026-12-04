@@ -1,4 +1,9 @@
+from pathlib import Path
+
 from dotenv import load_dotenv
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy.exc import IntegrityError
 
 load_dotenv()
 
@@ -16,5 +21,16 @@ app = FastAPI(title = "Patients - Doctors Appointment System")
 
 Base.metadata.create_all(bind = engine)
 
+@app.exception_handler(IntegrityError)
+async def handle_integrity_error(request, exc):
+    return JSONResponse(
+        status_code=409,
+        content={"detail": "The change conflicts with an existing record or a database constraint."},
+    )
+
+
 app.include_router(api_router, prefix = "/api")
 
+
+frontend = Path(__file__).resolve().parents[1] / "frontend"
+app.mount("/", StaticFiles(directory=frontend, html=True), name="frontend")

@@ -25,7 +25,7 @@ class PatientRequestBody(BaseModel):
         value = value.strip()
         if not value.isdigit():
             raise ValueError("Phone Number must contain digits.")
-        if 10 < len(value) or len(value) > 15:
+        if not 10 <= len(value) <= 15:
             raise ValueError("Phone Number must contain 10 - 15 digits")
         return value
 

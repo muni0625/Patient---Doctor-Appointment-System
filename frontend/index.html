@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d37">
+  <title>CareDesk · Appointment System</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#appointments"><span aria-hidden="true">+</span> CareDesk</a>
+    <nav id="navigation" aria-label="Clinic records"></nav>
+    <a class="docs" href="/docs">API documentation ↗</a>
+  </aside>
+  <main>
+    <header class="page-header">
+      <div><p class="eyebrow">Clinic workspace</p><h1 id="title">Appointments</h1><p id="description"></p></div>
+      <button id="add" class="primary" type="button" disabled></button>
+    </header>
+    <section id="summary" class="summary" aria-label="Appointment totals" hidden></section>
+    <section class="panel" aria-label="Records">
+      <div class="toolbar">
+        <div><h2 id="list-title"></h2><p id="count"></p></div>
+        <input id="search" type="search" placeholder="Search records…" aria-label="Search records" disabled>
+      </div>
+      <p id="notice" role="status"></p>
+      <div id="results" class="table-wrap"></div>
+    </section>
+  </main>
+  <dialog id="editor">
+    <form id="record-form">
+      <header><h2 id="editor-title"></h2><button type="button" class="icon" data-close aria-label="Close">×</button></header>
+      <div id="fields" class="fields"></div>
+      <p id="form-error" role="alert"></p>
+      <footer><button type="button" data-close>Cancel</button><button class="primary" type="submit" id="save">Save</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
